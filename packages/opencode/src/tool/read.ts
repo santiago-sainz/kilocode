@@ -187,7 +187,10 @@ export const ReadTool = Tool.define("read", {
     }
 
     if (lines < offset && !(lines === 0 && offset === 1)) {
-      throw new Error(`Offset ${offset} is out of range for this file (${lines} lines)`)
+      if (lines === 0) {
+        throw new Error(`Offset ${offset} is out of range. The file is empty (0 lines).`)
+      }
+      throw new Error(`Offset ${offset} is out of range. The file has ${lines} lines (valid offset: 1-${lines}).`)
     }
 
     const content = raw.map((line, index) => {
